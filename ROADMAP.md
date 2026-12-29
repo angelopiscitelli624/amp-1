@@ -1,17 +1,16 @@
 # Cognition Architecture — Development Roadmap
 
-Generalized Scientific Execution v1 has scoped acceptance for Slices 1–5 and 7, plus engineering acceptance for the shared policy lifecycle in Slice 6. The open work is hosted verification, empirical evaluation in education and NYC, and readiness on the intended deployment. [Implemented scope and limits](DEVELOPMENT_STATUS.md) · [Verification history](docs/VERIFICATION.md)
+Generalized Scientific Execution v1 has scoped acceptance for Slices 1–5 and 7, plus engineering acceptance for the shared policy lifecycle in Slice 6. The hosted baseline passed. The open work is empirical evaluation in education and NYC and readiness on the intended deployment. [Implemented scope and limits](DEVELOPMENT_STATUS.md) · [Verification history](docs/VERIFICATION.md)
 
 ## Work in order
 
-1. **Run the hosted baseline** as soon as the repository has a Git remote with CI.
-2. **Qualify evidence in parallel** for the fraction-equivalence study and the NYC road-speed assessment. Both can proceed independently, as can local regression work.
-3. **Close the February 2027 forecast** once the full observation window and the eligibility review are available.
-4. **Start deployment rehearsals** once the target environment and provider are available. Verify the applicable identity, isolation, and privacy controls before external enrollment or sensitive collection.
+1. **Qualify evidence in parallel** for the fraction-equivalence study and the NYC road-speed assessment. Both can proceed independently, as can local regression work.
+2. **Close the February 2027 forecast** once the full observation window and the eligibility review are available.
+3. **Start deployment rehearsals** once the target environment and provider are available. Verify the applicable identity, isolation, and privacy controls before external enrollment or sensitive collection.
 
 ## Slice 0 — Repository Reliability & Baseline
 
-**Open · Hosted CI.** Run the existing baseline workflow from a clean hosted checkout once the remote is available. Close with a passing run and retained logs and browser reports. The workflow covers locked dependency installation, database provisioning and verification, lint, type checking, the build, and both test suites. [CI workflow](.github/workflows/phase-0.yml) · [Baseline runbook](docs/DEVELOPMENT.md#reproduce-the-phase-0-baseline) · [Local verification](docs/VERIFICATION.md#2026-12-26-slice-0-current-tree-baseline)
+**Closed · Hosted CI.** The baseline passed on Ubuntu from a clean checkout of commit `8bb1630` on December 29, 2026 UTC. GitHub retained the logs and Playwright report. [CI workflow](.github/workflows/phase-0.yml) · [Hosted acceptance](docs/VERIFICATION.md#2026-12-29-slice-0-hosted-baseline-acceptance)
 
 ## Study beyond civic policy
 

@@ -2,7 +2,7 @@
 
 **Assessment updated December 29, 2026 UTC.** Cognition Architecture is a local research and policy prototype. Supported workflows trace results to pinned evidence, model assumptions, and immutable releases. Binary, linear-Gaussian, and Poisson models share versioned execution contracts. ADU has an observed retrospective evaluation. NYC demonstrates reuse of the policy lifecycle with fixtures and archived launch observations. The fraction-equivalence fixture demonstrates reuse beyond policy for predictive comparison, research review, and historical replay. A separate local preflight checks score-free intake metadata.
 
-This assessment covers implemented capabilities and the limits established by recorded runs. Empirical validation outside civic policy, the two observed NYC closeouts, hosted CI, and operational readiness on the intended deployment remain open. [Vision](VISION.md) · [Architecture](ARCHITECTURE.md) · [Verification evidence](docs/VERIFICATION.md) · [Remaining milestones](ROADMAP.md#work-in-order)
+This assessment covers implemented capabilities and the limits established by recorded runs. Empirical validation outside civic policy, the two observed NYC closeouts, and operational readiness on the intended deployment remain open. [Vision](VISION.md) · [Architecture](ARCHITECTURE.md) · [Verification evidence](docs/VERIFICATION.md) · [Remaining milestones](ROADMAP.md#work-in-order)
 
 ## Alignment with the five architectural worlds
 
@@ -34,7 +34,7 @@ The fixture establishes engineering reuse for this Gaussian study design. An eli
 
 The Next.js application uses TypeScript, React, and PostgreSQL. API handlers live under `app/api/knowledge`, scientific logic under `src/knowledge`, database migrations under `supabase/migrations`, and test suites under `tests`. The local setup uses embedded PostgreSQL and creates separate read and write credentials. [Development setup](docs/DEVELOPMENT.md) · [API reference](docs/API.md)
 
-The December 26 isolated Slice 0 run verified clean local setup, migrations, lint, type checking, the production build, and both test suites. Later records cover the fraction-equivalence suites, an upgrade of a disposable database with archived measurement reviews, and focused registration and intake checks. Each result applies to the tree and check scope recorded for that run. Hosted verification remains pending. [Local baseline](docs/VERIFICATION.md#2026-12-26-slice-0-current-tree-baseline) · [Fraction-equivalence suites](docs/VERIFICATION.md#2026-12-27-fraction-equivalence-browser-workflow) · [Measurement migration](docs/VERIFICATION.md#2026-12-27-exact-measurement-validation-channels) · [Hosted baseline milestone](ROADMAP.md#slice-0--repository-reliability--baseline)
+The December 29 hosted Slice 0 run verified locked installation, lint, type checking, the production build, database provisioning and verification, fixtures, and both test suites on Ubuntu. GitHub retained the logs and Playwright report for commit `8bb1630`. Separate verification records cover the fraction-equivalence suites, the disposable database upgrade with archived measurement reviews, and focused registration and intake checks. [Hosted baseline](docs/VERIFICATION.md#2026-12-29-slice-0-hosted-baseline-acceptance) · [Fraction-equivalence suites](docs/VERIFICATION.md#2026-12-27-fraction-equivalence-browser-workflow) · [Measurement migration](docs/VERIFICATION.md#2026-12-27-exact-measurement-validation-channels)
 
 ## Knowledge, releases, and evidence
 

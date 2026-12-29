@@ -2,11 +2,16 @@
 
 This record preserves scoped acceptance evidence. Dates and test counts describe their respective runs. See the [current implementation](../DEVELOPMENT_STATUS.md) and the [roadmap](../ROADMAP.md) for open work.
 
+## 2026-12-29 Slice 0 hosted baseline acceptance
+
+- GitHub Actions ran the existing baseline on Ubuntu from a clean checkout of `8bb163087860c6748924faaa49ad44a27edd9a0c` on `master`. Locked installation, lint, type checking, the production build, database provisioning and verification, fixture publication, Node integration tests, and Chromium tests passed. The 390-pixel mobile tradeoff fix passed through the hosted browser suite. [Passing run](https://github.com/angelopiscitelli624/amp-1/actions/runs/52431072372)
+- The report upload passed and produced the `repository-baseline` artifact with the logs and Playwright report. GitHub lists March 29, 2027 UTC as the artifact expiration date. [Baseline artifact](https://github.com/angelopiscitelli624/amp-1/actions/runs/52431072372/artifacts/18107451112)
+
 ## 2026-12-29 Slice 0 first hosted run
 
 - The Ubuntu job checked out commit `c18fb0989468c022de24c062106fca28d790dcdd`. The locked install, lint, type checking, production build, database provisioning and verification, fixture setup, and Node integration suite passed.
 - Chromium passed 28 of 29 tests, including the composed Poisson refit case. The ADU policy-tradeoff table exceeded its container width at the 390-pixel viewport. The run retained the logs and Playwright report. [Hosted run](https://github.com/angelopiscitelli624/amp-1/actions/runs/52429924638) · [Baseline artifact](https://github.com/angelopiscitelli624/amp-1/actions/runs/52429924638/artifacts/18106268498)
-- The mobile tradeoff table now uses fixed column layout and wraps long cell content. A local Windows production build and all three focused Chromium cases passed, including the 390-pixel check. Hosted verification of the fix remains open.
+- The mobile tradeoff table now uses fixed column layout and wraps long cell content. A local Windows production build and all three focused Chromium cases passed, including the 390-pixel check.
 
 ## 2026-12-29 Slice 0 hosted baseline preparation
 
