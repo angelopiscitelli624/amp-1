@@ -2,6 +2,12 @@
 
 This record preserves scoped acceptance evidence. Dates and test counts describe their respective runs. See the [current implementation](../DEVELOPMENT_STATUS.md) and the [roadmap](../ROADMAP.md) for open work.
 
+## 2026-12-29 Slice 0 first hosted run
+
+- The Ubuntu job checked out commit `c18fb0989468c022de24c062106fca28d790dcdd`. The locked install, lint, type checking, production build, database provisioning and verification, fixture setup, and Node integration suite passed.
+- Chromium passed 28 of 29 tests, including the composed Poisson refit case. The ADU policy-tradeoff table exceeded its container width at the 390-pixel viewport. The run retained the logs and Playwright report. [Hosted run](https://github.com/angelopiscitelli624/amp-1/actions/runs/52429924638) · [Baseline artifact](https://github.com/angelopiscitelli624/amp-1/actions/runs/52429924638/artifacts/18106268498)
+- The mobile tradeoff table now uses fixed column layout and wraps long cell content. A local Windows production build and all three focused Chromium cases passed, including the 390-pixel check. Hosted verification of the fix remains open.
+
 ## 2026-12-29 Slice 0 hosted baseline preparation
 
 - A fresh Windows source copy installed 382 locked packages with Node 22.13.1 and npm 11.7.0. Lint passed with two unused-variable warnings. Type checking and the production build passed. PostgreSQL applied all 73 migrations and the seed, repeat setup applied no SQL, and verification found both seeded housing frameworks. Fixture preparation and all 97 Node tests passed.

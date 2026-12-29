@@ -196,8 +196,8 @@
   .question h1 { max-width: 17ch; }
   .scope { margin-top: 17px; }
   .table { min-width: 350px; }
-  .tradeoffTable { min-width: 0; font-size: 12px; }
-  .tradeoffTable :is(th, td) { padding: 5px; }
+  .table.tradeoffTable { min-width: 0; table-layout: fixed; font-size: 12px; }
+  .tradeoffTable :is(th, td) { padding: 5px; overflow-wrap: anywhere; }
   .tradeoffTable .desktopTradeoffReading { display: none; }
   .tradeoffTable .mobileTradeoffReading { display: table-row; }
   .tradeoffTable tbody tr:first-child > * { border-bottom: 0; }
