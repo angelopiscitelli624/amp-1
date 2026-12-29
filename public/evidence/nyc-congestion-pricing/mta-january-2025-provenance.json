@@ -1,0 +1,30 @@
+{
+  "dataset": "MTA Congestion Relief Zone Vehicle Entries: Beginning 2025",
+  "sourceUrl": "https://data.ny.gov/Transportation/MTA-Congestion-Relief-Zone-Vehicle-Entries-Beginni/t6yz-b64h",
+  "queryUrl": "https://data.ny.gov/resource/t6yz-b64h.csv?%24select=toll_10_minute_block%2Csum(crz_entries)%20as%20crz_total%2Csum(excluded_roadway_entries)%20as%20excluded_total%2Ccount(*)%20as%20source_rows%2Ccount(crz_entries)%20as%20crz_rows%2Ccount(excluded_roadway_entries)%20as%20excluded_rows&%24where=toll_10_minute_block%20%3E%3D%20%272025-01-05T00%3A00%3A00%27%20AND%20toll_10_minute_block%20%3C%20%272025-02-01T00%3A00%3A00%27&%24group=toll_10_minute_block&%24order=toll_10_minute_block&%24limit=4000",
+  "retrievedAt": "2026-12-24T13:26:48Z",
+  "sha256": "ea548efef6418bbdb52655e7adddf97f9eee1479fb8aedfd72a5577b0e850a1f",
+  "period": {
+    "startInclusive": "2025-01-05",
+    "endExclusive": "2025-02-01",
+    "timeZone": "America/New_York"
+  },
+  "fields": {
+    "toll_10_minute_block": "Local timestamp at the start of each 10-minute interval.",
+    "crz_total": "Sum of source crz_entries across crossing locations and vehicle classes for the interval. Counts entries into the Congestion Relief Zone.",
+    "excluded_total": "Sum of source excluded_roadway_entries for the interval. Counts entries into the CBD that stayed on excluded roads.",
+    "source_rows": "Number of source rows in the interval.",
+    "crz_rows": "Number of interval source rows with a non-null crz_entries value.",
+    "excluded_rows": "Number of interval source rows with a non-null excluded_roadway_entries value."
+  },
+  "transformation": {
+    "id": "mta-crz-local-daily-entries",
+    "version": 1,
+    "method": "Verify the hash of the retrieved CSV. Require exactly one ordered row for each local 10-minute block, nonnegative integer totals, and positive source-row counts with both count fields present in all source rows. Sum each count separately by local date and divide the total CRZ entries by the 27 observed days for the period mean. The query eliminates crossing and class detail, so these checks cover returned intervals and null counts rather than validating the completeness of each individual source stream."
+  },
+  "benchmark": {
+    "averageDailyCrzEntries": 473053,
+    "sourceUrl": "https://www.mta.info/document/165006#page=76",
+    "comparison": "The February 2025 board report describes the same date window and broad CRZ measure. The pinned extract is from the rolling public feed retrieved in December 2026, and the board report does not identify its exact input snapshot. The discrepancy is unresolved."
+  }
+}

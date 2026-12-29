@@ -1,0 +1,21 @@
+{
+  "studyTimeZone": "America/New_York",
+  "fitting": [
+    { "studyKey": "fit-b", "availableDate": "2025-11-04" },
+    { "studyKey": "fit-a", "availableDate": "2025-11-02" }
+  ],
+  "evaluation": [
+    {
+      "studyKey": "evaluation-b",
+      "baselineDate": "2025-11-02",
+      "predictorsAvailableDate": "2025-11-05",
+      "delayedDate": "2025-11-12"
+    },
+    {
+      "studyKey": "evaluation-a",
+      "baselineDate": "2025-11-01",
+      "predictorsAvailableDate": "2025-11-03",
+      "delayedDate": "2025-11-10"
+    }
+  ]
+}

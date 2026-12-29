@@ -1,0 +1,227 @@
+{
+  "method": {
+    "kind": "linear-gaussian-hard-intervention",
+    "version": 1
+  },
+  "direct": {
+    "fields": ["method", "release", "model", "causalAssumptions", "variables", "assignments", "baseline", "intervened", "meanChanges"],
+    "baseline": [2, 2, 3],
+    "baselineCovariance": [
+      [4, 2, 6],
+      [2, 2, 2],
+      [6, 2, 19]
+    ],
+    "forecasts": {
+      "intervention": {
+        "meanChanges": [0, 3, -3],
+        "intervenedCovariance": [
+          [4, 0, 8],
+          [0, 0, 0],
+          [8, 0, 25]
+        ]
+      },
+      "simultaneous": {
+        "meanChanges": [2, 3, 1],
+        "intervenedCovariance": [
+          [0, 0, 0],
+          [0, 0, 0],
+          [0, 0, 9]
+        ]
+      },
+      "zero": {
+        "meanChanges": [0, -2, 2],
+        "intervenedCovariance": [
+          [4, 0, 8],
+          [0, 0, 0],
+          [8, 0, 25]
+        ]
+      }
+    }
+  },
+  "indexed": {
+    "fields": ["method", "release", "model", "causalAssumptions", "variables", "assignments", "baseline", "intervened", "meanChanges", "aggregateEffects", "laggedEffects"],
+    "baseline": [0, 50, 0, 0, 55, 0, 45, 0, 0, 46, 46, 48.25, -1.7763568394002505e-15, 55, 0, 46, 48.25, -1.7763568394002505e-15, 55, 0, 46, 48.699999999999996],
+    "baselineCovariance": [
+      [4.25, 2.55, 0, 0, 0.8500000000000001, 0.6375],
+      [2.55, 3.7800000000000002, 0, 0, 0.51, 0.9450000000000001],
+      [0, 0, 15.25, 12.200000000000001, 12.200000000000001, 9.15],
+      [0, 0, 12.200000000000001, 19.26, 9.760000000000002, 14.445],
+      [0.8500000000000001, 0.51, 12.200000000000001, 9.760000000000002, 9.930000000000001, 7.447500000000002],
+      [0.6375, 0.9450000000000001, 9.15, 14.445, 7.447500000000002, 11.07]
+    ],
+    "policy": {
+      "meanChanges": [0, 0, 0, 0, 0, 0, 0, 1, 0, -2.5, 0, -1.875, -0.5, 0.5, 1, -3, -2.125, -0.3999999999999986, 0.6999999999999957, -1.2000000000000028, -1.2000000000000028, -0.6300000000000026],
+      "intervenedCovariance": [
+        [4.25, 2.55, 0, 0, 0.8500000000000001, 0.6375],
+        [2.55, 3.5300000000000002, 0, 0, 0.51, 0.8825000000000001],
+        [0, 0, 15.25, 12.200000000000001, 12.200000000000001, 9.15],
+        [0, 0, 12.200000000000001, 13.010000000000002, 9.760000000000002, 9.7575],
+        [0.8500000000000001, 0.51, 12.200000000000001, 9.760000000000002, 9.930000000000001, 7.447500000000002],
+        [0.6375, 0.8825000000000001, 9.15, 9.7575, 7.447500000000002, 7.538750000000001]
+      ],
+      "aggregateEffects": [
+        ["/structuralModel/specification/equations/4", 0, 0.2, 0, 0, 0.8, 0, 0],
+        ["/structuralModel/specification/equations/5", -1.875, 0.25, 0, 0, 0.75, -2.5, -1.875],
+        ["/structuralModel/specification/equations/6", -2.125, 0.25, 0.5, 0.125, 0.75, -3, -2.25],
+        ["/structuralModel/specification/equations/7", -0.6300000000000026, 0.3, 0.6999999999999957, 0.20999999999999872, 0.7, -1.2000000000000028, -0.840000000000002]
+      ],
+      "laggedEffects": [
+        ["/structuralModel/specification/equations/1/parents/0", 1, 4, 0.6, 0, 0],
+        ["/structuralModel/specification/equations/3/parents/0", 6, 9, 0.8, 0, 0],
+        ["/structuralModel/specification/equations/12/parents/0", 4, 12, 0.4, 0, 0],
+        ["/structuralModel/specification/equations/12/parents/1", 9, 12, 0.2, -2.5, -0.5],
+        ["/structuralModel/specification/equations/12/parents/2", 2, 12, 0.5, 0, 0],
+        ["/structuralModel/specification/equations/13/parents/0", 4, 13, 0.6, 0, 0],
+        ["/structuralModel/specification/equations/14/parents/0", 9, 14, 0.4, -2.5, -1],
+        ["/structuralModel/specification/equations/14/parents/1", 7, 14, 2, 1, 2],
+        ["/structuralModel/specification/equations/15/parents/0", 9, 15, 0.8, -2.5, -2],
+        ["/structuralModel/specification/equations/16/parents/0", 13, 17, 0.4, 0.5, 0.2],
+        ["/structuralModel/specification/equations/16/parents/1", 15, 17, 0.2, -3, -0.6000000000000001],
+        ["/structuralModel/specification/equations/17/parents/0", 13, 18, 0.6, 0.5, 0.3],
+        ["/structuralModel/specification/equations/18/parents/0", 15, 19, 0.4, -3, -1.2000000000000002],
+        ["/structuralModel/specification/equations/19/parents/0", 15, 20, 0.8, -3, -2.4000000000000004]
+      ]
+    },
+    "equalExposure": {
+      "meanChanges": [1, -0.5, 1, 0, -0.7999999999999972, 1, -2.5, 1, 0, -4.5, -2.1000000000000014, -3.575000000000003, -0.7199999999999971, 0.240000000000002, 0.1999999999999993, -3.799999999999997, -2.789999999999999, -0.6639999999999961, 0.8079999999999927, -1.5199999999999996, -1.519999999999996, -0.8215999999999966],
+      "intervenedCovariance": [
+        [4, 2.4, 0, 0, 0.8, 0.6],
+        [2.4, 3.44, 0, 0, 0.48, 0.86],
+        [0, 0, 9, 7.200000000000001, 7.200000000000001, 5.4],
+        [0, 0, 7.200000000000001, 9.010000000000002, 5.760000000000002, 6.757500000000001],
+        [0.8, 0.48, 7.200000000000001, 5.760000000000002, 5.920000000000002, 4.440000000000001],
+        [0.6, 0.86, 5.4, 6.757500000000001, 4.440000000000001, 5.283125000000001]
+      ],
+      "aggregateEffects": [
+        ["/structuralModel/specification/equations/4", -2.1000000000000014, 0.2, -0.5, -0.1, 0.8, -2.5, -2],
+        ["/structuralModel/specification/equations/5", -3.575000000000003, 0.25, -0.7999999999999972, -0.1999999999999993, 0.75, -4.5, -3.375],
+        ["/structuralModel/specification/equations/6", -2.789999999999999, 0.25, 0.240000000000002, 0.0600000000000005, 0.75, -3.799999999999997, -2.849999999999998],
+        ["/structuralModel/specification/equations/7", -0.8215999999999966, 0.3, 0.8079999999999927, 0.2423999999999978, 0.7, -1.519999999999996, -1.0639999999999972]
+      ],
+      "laggedEffects": [
+        ["/structuralModel/specification/equations/1/parents/0", 1, 4, 0.6, -0.5, -0.3],
+        ["/structuralModel/specification/equations/3/parents/0", 6, 9, 0.8, -2.5, -2],
+        ["/structuralModel/specification/equations/12/parents/0", 4, 12, 0.4, -0.7999999999999972, -0.3199999999999989],
+        ["/structuralModel/specification/equations/12/parents/1", 9, 12, 0.2, -4.5, -0.9],
+        ["/structuralModel/specification/equations/12/parents/2", 2, 12, 0.5, 1, 0.5],
+        ["/structuralModel/specification/equations/13/parents/0", 4, 13, 0.6, -0.7999999999999972, -0.47999999999999826],
+        ["/structuralModel/specification/equations/14/parents/0", 9, 14, 0.4, -4.5, -1.8],
+        ["/structuralModel/specification/equations/14/parents/1", 7, 14, 2, 1, 2],
+        ["/structuralModel/specification/equations/15/parents/0", 9, 15, 0.8, -4.5, -3.6],
+        ["/structuralModel/specification/equations/16/parents/0", 13, 17, 0.4, 0.240000000000002, 0.0960000000000008],
+        ["/structuralModel/specification/equations/16/parents/1", 15, 17, 0.2, -3.799999999999997, -0.7599999999999995],
+        ["/structuralModel/specification/equations/17/parents/0", 13, 18, 0.6, 0.240000000000002, 0.14400000000000118],
+        ["/structuralModel/specification/equations/18/parents/0", 15, 19, 0.4, -3.799999999999997, -1.519999999999999],
+        ["/structuralModel/specification/equations/19/parents/0", 15, 20, 0.8, -3.799999999999997, -3.039999999999998]
+      ]
+    },
+    "archives": [
+      {
+        "meanChanges": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        "intervenedCovariance": [
+          [4.25, 2.55, 0, 0, 0.8500000000000001, 0.6375],
+          [2.55, 2.5300000000000002, 0, 0, 0.51, 0.6325000000000001],
+          [0, 0, 15.25, 12.200000000000001, 12.200000000000001, 9.15],
+          [0, 0, 12.200000000000001, 10.760000000000002, 9.760000000000002, 8.07],
+          [0.8500000000000001, 0.51, 12.200000000000001, 9.760000000000002, 9.930000000000001, 7.447500000000002],
+          [0.6375, 0.6325000000000001, 9.15, 8.07, 7.447500000000002, 6.210625000000001]
+        ],
+        "aggregateEffects": [
+          ["/structuralModel/specification/equations/4", 0, 0.2, 0, 0, 0.8, 0, 0],
+          ["/structuralModel/specification/equations/5", 0, 0.25, 0, 0, 0.75, 0, 0],
+          ["/structuralModel/specification/equations/6", 0, 0.25, 0, 0, 0.75, 0, 0],
+          ["/structuralModel/specification/equations/7", 0, 0.3, 0, 0, 0.7, 0, 0]
+        ],
+        "laggedEffects": [
+          ["/structuralModel/specification/equations/1/parents/0", 1, 4, 0.6, 0, 0],
+          ["/structuralModel/specification/equations/3/parents/0", 6, 9, 0.8, 0, 0],
+          ["/structuralModel/specification/equations/12/parents/0", 4, 12, 0.4, 0, 0],
+          ["/structuralModel/specification/equations/12/parents/1", 9, 12, 0.2, 0, 0],
+          ["/structuralModel/specification/equations/12/parents/2", 2, 12, 0.5, 0, 0],
+          ["/structuralModel/specification/equations/13/parents/0", 4, 13, 0.6, 0, 0],
+          ["/structuralModel/specification/equations/14/parents/0", 9, 14, 0.4, 0, 0],
+          ["/structuralModel/specification/equations/14/parents/1", 7, 14, 2, 0, 0],
+          ["/structuralModel/specification/equations/15/parents/0", 9, 15, 0.8, 0, 0],
+          ["/structuralModel/specification/equations/16/parents/0", 13, 17, 0.4, 0, 0],
+          ["/structuralModel/specification/equations/16/parents/1", 15, 17, 0.2, 0, 0],
+          ["/structuralModel/specification/equations/17/parents/0", 13, 18, 0.6, 0, 0],
+          ["/structuralModel/specification/equations/18/parents/0", 15, 19, 0.4, 0, 0],
+          ["/structuralModel/specification/equations/19/parents/0", 15, 20, 0.8, 0, 0]
+        ]
+      },
+      {
+        "meanChanges": [0, 0, 0, 0, 0, 0, 0, 1, 0, -2.5, 0, -1.875, -0.5, 0.5, 1, -3, -2.125, -0.3999999999999986, 0.6999999999999957, -1.2000000000000028, -1.2000000000000028, -0.6300000000000026],
+        "intervenedCovariance": [
+          [4.25, 2.55, 0, 0, 0.8500000000000001, 0.6375],
+          [2.55, 2.5300000000000002, 0, 0, 0.51, 0.6325000000000001],
+          [0, 0, 15.25, 12.200000000000001, 12.200000000000001, 9.15],
+          [0, 0, 12.200000000000001, 10.760000000000002, 9.760000000000002, 8.07],
+          [0.8500000000000001, 0.51, 12.200000000000001, 9.760000000000002, 9.930000000000001, 7.447500000000002],
+          [0.6375, 0.6325000000000001, 9.15, 8.07, 7.447500000000002, 6.210625000000001]
+        ],
+        "aggregateEffects": [
+          ["/structuralModel/specification/equations/4", 0, 0.2, 0, 0, 0.8, 0, 0],
+          ["/structuralModel/specification/equations/5", -1.875, 0.25, 0, 0, 0.75, -2.5, -1.875],
+          ["/structuralModel/specification/equations/6", -2.125, 0.25, 0.5, 0.125, 0.75, -3, -2.25],
+          ["/structuralModel/specification/equations/7", -0.6300000000000026, 0.3, 0.6999999999999957, 0.20999999999999872, 0.7, -1.2000000000000028, -0.840000000000002]
+        ],
+        "laggedEffects": [
+          ["/structuralModel/specification/equations/1/parents/0", 1, 4, 0.6, 0, 0],
+          ["/structuralModel/specification/equations/3/parents/0", 6, 9, 0.8, 0, 0],
+          ["/structuralModel/specification/equations/12/parents/0", 4, 12, 0.4, 0, 0],
+          ["/structuralModel/specification/equations/12/parents/1", 9, 12, 0.2, -2.5, -0.5],
+          ["/structuralModel/specification/equations/12/parents/2", 2, 12, 0.5, 0, 0],
+          ["/structuralModel/specification/equations/13/parents/0", 4, 13, 0.6, 0, 0],
+          ["/structuralModel/specification/equations/14/parents/0", 9, 14, 0.4, -2.5, -1],
+          ["/structuralModel/specification/equations/14/parents/1", 7, 14, 2, 1, 2],
+          ["/structuralModel/specification/equations/15/parents/0", 9, 15, 0.8, -2.5, -2],
+          ["/structuralModel/specification/equations/16/parents/0", 13, 17, 0.4, 0.5, 0.2],
+          ["/structuralModel/specification/equations/16/parents/1", 15, 17, 0.2, -3, -0.6000000000000001],
+          ["/structuralModel/specification/equations/17/parents/0", 13, 18, 0.6, 0.5, 0.3],
+          ["/structuralModel/specification/equations/18/parents/0", 15, 19, 0.4, -3, -1.2000000000000002],
+          ["/structuralModel/specification/equations/19/parents/0", 15, 20, 0.8, -3, -2.4000000000000004]
+        ]
+      },
+      {
+        "meanChanges": [0, 0, 0, 1, 1, 0, 0, 1, 1, -1, 0, -0.5, 0.20000000000000107, 0.4000000000000057, 1.5999999999999979, -2.4000000000000057, -1.7000000000000028, -0.3199999999999985, 0.5600000000000023, -0.9600000000000044, -0.960000000000008, -0.5040000000000049],
+        "intervenedCovariance": [
+          [4.25, 2.55, 0, 0, 0.8500000000000001, 0.6375],
+          [2.55, 2.5300000000000002, 0, 0, 0.51, 0.6325000000000001],
+          [0, 0, 15.25, 12.200000000000001, 12.200000000000001, 9.15],
+          [0, 0, 12.200000000000001, 10.760000000000002, 9.760000000000002, 8.07],
+          [0.8500000000000001, 0.51, 12.200000000000001, 9.760000000000002, 9.930000000000001, 7.447500000000002],
+          [0.6375, 0.6325000000000001, 9.15, 8.07, 7.447500000000002, 6.210625000000001]
+        ],
+        "aggregateEffects": [
+          ["/structuralModel/specification/equations/4", 0, 0.2, 0, 0, 0.8, 0, 0],
+          ["/structuralModel/specification/equations/5", -0.5, 0.25, 1, 0.25, 0.75, -1, -0.75],
+          ["/structuralModel/specification/equations/6", -1.7000000000000028, 0.25, 0.4000000000000057, 0.10000000000000142, 0.75, -2.4000000000000057, -1.8000000000000043],
+          ["/structuralModel/specification/equations/7", -0.5040000000000049, 0.3, 0.5600000000000023, 0.16800000000000068, 0.7, -0.960000000000008, -0.6720000000000055]
+        ],
+        "laggedEffects": [
+          ["/structuralModel/specification/equations/1/parents/0", 1, 4, 0.6, 0, 0],
+          ["/structuralModel/specification/equations/3/parents/0", 6, 9, 0.8, 0, 0],
+          ["/structuralModel/specification/equations/12/parents/0", 4, 12, 0.4, 1, 0.4],
+          ["/structuralModel/specification/equations/12/parents/1", 9, 12, 0.2, -1, -0.2],
+          ["/structuralModel/specification/equations/12/parents/2", 2, 12, 0.5, 0, 0],
+          ["/structuralModel/specification/equations/13/parents/0", 4, 13, 0.6, 1, 0.6],
+          ["/structuralModel/specification/equations/14/parents/0", 9, 14, 0.4, -1, -0.4],
+          ["/structuralModel/specification/equations/14/parents/1", 7, 14, 2, 1, 2],
+          ["/structuralModel/specification/equations/15/parents/0", 9, 15, 0.8, -1, -0.8],
+          ["/structuralModel/specification/equations/16/parents/0", 13, 17, 0.4, 0.4000000000000057, 0.16000000000000228],
+          ["/structuralModel/specification/equations/16/parents/1", 15, 17, 0.2, -2.4000000000000057, -0.48000000000000115],
+          ["/structuralModel/specification/equations/17/parents/0", 13, 18, 0.6, 0.4000000000000057, 0.2400000000000034],
+          ["/structuralModel/specification/equations/18/parents/0", 15, 19, 0.4, -2.4000000000000057, -0.9600000000000023],
+          ["/structuralModel/specification/equations/19/parents/0", 15, 20, 0.8, -2.4000000000000057, -1.9200000000000046]
+        ]
+      }
+    ]
+  },
+  "replayScores": {
+    "retrospective": [45.73147005805267, 27.097570861885018],
+    "prospective": [
+      [45.73147005805267, 45.73147005805267, false],
+      [27.097570861885018, 27.097570861885018, false]
+    ]
+  }
+}

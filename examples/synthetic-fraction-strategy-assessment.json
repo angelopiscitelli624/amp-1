@@ -1,0 +1,30 @@
+{
+  "domain": "fraction-strategy-assessment",
+  "slug": "synthetic-fraction-strategy-assessment",
+  "label": "Synthetic fraction strategy assessment",
+  "source": "Simulated fraction equivalence assessment",
+  "rationale": "Demonstrate an ordered strategy rubric and a continuous fluency index in education.",
+  "sourceAdapter": "survey-jsonl-v1",
+  "sourceText": "[\"fixture-cohort\",20,6]\n",
+  "metadata": {
+    "sourceUrl": "https://example.org/synthetic-fraction-strategy-assessment",
+    "sourceRelease": "Synthetic assessment v1",
+    "sourceSelection": "One simulated cohort record with a rubric response and a fluency index.",
+    "collectionPeriod": "2025 (simulated)",
+    "samplingMethod": "Deterministic fixture.",
+    "population": "Simulated learners studying fraction equivalence",
+    "geographicScope": "Fictional school district",
+    "limitations": "Illustrative calibrations without empirical validity claims.",
+    "missingness": "Null indicates an unobserved item.",
+    "keyColumn": "cohort",
+    "columns": [
+      { "key": "strategy", "label": "Fraction strategy rubric", "unit": "rubric-code", "coding": "30 = Unexplained; 10 = Procedural; 20 = Conceptual" },
+      { "key": "fluency", "label": "Fraction fluency index", "unit": "index", "coding": "Simulated continuous score" }
+    ],
+    "missingTokens": []
+  },
+  "transformations": [
+    { "kind": "identity", "version": 1, "slug": "strategy", "label": "Strategy response", "rationale": "Keep the original rubric code.", "column": "strategy" },
+    { "kind": "identity", "version": 1, "slug": "fluency", "label": "Fluency index", "rationale": "Keep the reported index.", "column": "fluency" }
+  ]
+}

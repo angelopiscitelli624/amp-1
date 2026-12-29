@@ -1,0 +1,34 @@
+{
+  "domain": "housing-affordability",
+  "slug": "pmms-2024-mortgage-rate",
+  "label": "Freddie Mac 2024 average 30-year fixed mortgage rate",
+  "source": "Freddie Mac, Primary Mortgage Market Survey, 2024 archive",
+  "rationale": "Pin the published national annual average as a common financing indicator.",
+  "metadata": {
+    "sourceUrl": "https://www.freddiemac.com/pmms/archive?year=2024",
+    "sourceRelease": "Primary Mortgage Market Survey compilation of weekly survey data for 2024",
+    "sourceSelection": "Transcribed the 30-year fixed-rate entry from the annual Average Rates row, removing the percent sign and assigning the United States GEO_ID 0100000US.",
+    "collectionPeriod": "January through December 2024",
+    "samplingMethod": "Freddie Mac summarizes qualifying loan applications submitted through Loan Product Advisor.",
+    "population": "Conventional conforming purchase applications covered by PMMS for the 30-year fixed-rate benchmark.",
+    "geographicScope": "United States national average used as shared context for each state run.",
+    "missingness": "The selected published annual average is present.",
+    "limitations": "This benchmark represents financing conditions for a defined mortgage product and borrower profile. It is neither a measure of rental financing costs nor a state-specific mortgage rate.",
+    "keyColumn": "GEO_ID",
+    "missingTokens": [""],
+    "columns": [
+      { "key": "30-year FRM", "label": "Annual average 30-year fixed mortgage rate", "unit": "percent", "coding": "Published annual average interest rate expressed in percent units" }
+    ]
+  },
+  "sourceText": "GEO_ID|30-year FRM\n0100000US|6.72\n",
+  "transformations": [
+    {
+      "slug": "annual-30-year-rate",
+      "kind": "identity",
+      "version": 1,
+      "label": "National annual average 30-year fixed mortgage rate",
+      "rationale": "Preserve the single published summary cell in its original units.",
+      "column": "30-year FRM"
+    }
+  ]
+}

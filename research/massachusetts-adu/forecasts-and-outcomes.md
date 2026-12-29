@@ -1,0 +1,7 @@
+#### Prospective ADU forecast and outcome review
+
+Open **Prospective forecasts** on the Massachusetts ADU case. The editor can start from the two causal releases and anchor IDs used in the retrospective case, or use another pair of published causal structural releases with shared anchor evidence. Confirm the scenario and supply a new registration slug and a current or future ACS outcome year. Registration freezes both forecasts and their 95% predictive intervals, the exact Massachusetts B25070 rent-burden measure and expected source vintage, the scenario, and the scoring rule. An amendment creates a linked registration with its own timestamp. The original stays available.
+
+Record implementation with a source, reporting dates, and deviations from the scenario. When the Census source is published, ingest that vintage through **Datasets**, then promote its Massachusetts row for `rent-burden-30-plus` using the exact observed-variable definition pinned in the registration. Paste the evidence ID into **Publish outcome review** and record evaluation limitations. The review scores both frozen forecasts on the same observation and pins the implementation reports it considered. The editor is responsible for importing the published vintage. The API checks the source metadata and import order using the stored record.
+
+Read the history via `GET /api/knowledge/adu-forecasts` and an exact record via `GET /api/knowledge/adu-forecasts?slug=…`. The editor submits authenticated POST requests to the same route with actions `register`, `implementation`, and `review`.

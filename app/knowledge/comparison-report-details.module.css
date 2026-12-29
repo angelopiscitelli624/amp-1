@@ -1,0 +1,50 @@
+.report {
+  margin-block: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.report > details {
+  border: 1px solid currentColor;
+  border-color: var(--border, rgb(127 127 127 / 35%));
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.report summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.report details details {
+  margin-block: 0.5rem;
+}
+
+.entries {
+  margin: 0.5rem 0 0.9rem;
+}
+
+.entries > div {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 0.3rem 0.8rem;
+  padding-block: 0.3rem;
+}
+
+.entries dt {
+  font-weight: 600;
+}
+
+.entries dd {
+  margin: 0;
+}
+
+.registeredOutcomes {
+  list-style: decimal;
+  padding-inline-start: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .entries > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

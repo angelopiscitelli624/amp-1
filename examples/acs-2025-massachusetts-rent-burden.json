@@ -1,0 +1,47 @@
+{
+  "domain": "housing-affordability",
+  "slug": "acs-2025-massachusetts-rent-burden",
+  "label": "2025 ACS Massachusetts rent burden",
+  "source": "U.S. Census Bureau, 2025 American Community Survey 1-Year Estimates, Table B25070",
+  "rationale": "Measure the same statewide rent-burden outcome as the 2024 anchor for the Massachusetts ADU policy replay.",
+  "metadata": {
+    "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25070.dat",
+    "sourceRelease": "2025 ACS 1-Year Estimates, Table-Based Summary File B25070",
+    "sourceSelection": "Published header and Massachusetts row 0400000US25. The declared columns retain the six estimates used for the ratio and their published margins of error.",
+    "collectionPeriod": "January through December 2025",
+    "samplingMethod": "Weighted ACS estimates from the housing-unit address sample.",
+    "population": "Renter-occupied housing units in the B25070 table universe.",
+    "geographicScope": "Massachusetts statewide, including Boston.",
+    "missingness": "Empty numeric cells are missing. The denominator excludes the published rent-to-income ratio not-computed count.",
+    "limitations": "The published inputs are survey estimates. The derived percentage is a point estimate without a derived margin of error. The collection includes January before implementation and statewide geographies outside the protected-use provision.",
+    "keyColumn": "GEO_ID",
+    "missingTokens": [""],
+    "columns": [
+      { "key": "B25070_E001", "label": "Total renter-occupied units", "unit": "housing units", "coding": "Published estimate" },
+      { "key": "B25070_M001", "label": "Total renter-occupied units", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E007", "label": "30.0 to 34.9 percent", "unit": "housing units", "coding": "Published estimate" },
+      { "key": "B25070_M007", "label": "30.0 to 34.9 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E008", "label": "35.0 to 39.9 percent", "unit": "housing units", "coding": "Published estimate" },
+      { "key": "B25070_M008", "label": "35.0 to 39.9 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E009", "label": "40.0 to 49.9 percent", "unit": "housing units", "coding": "Published estimate" },
+      { "key": "B25070_M009", "label": "40.0 to 49.9 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E010", "label": "50.0 percent or more", "unit": "housing units", "coding": "Published estimate" },
+      { "key": "B25070_M010", "label": "50.0 percent or more", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E011", "label": "Not computed", "unit": "housing units", "coding": "Published estimate" },
+      { "key": "B25070_M011", "label": "Not computed", "unit": "housing units", "coding": "Published 90% margin of error" }
+    ]
+  },
+  "sourceText": "GEO_ID|B25070_E001|B25070_M001|B25070_E002|B25070_M002|B25070_E003|B25070_M003|B25070_E004|B25070_M004|B25070_E005|B25070_M005|B25070_E006|B25070_M006|B25070_E007|B25070_M007|B25070_E008|B25070_M008|B25070_E009|B25070_M009|B25070_E010|B25070_M010|B25070_E011|B25070_M011\n0400000US25|1053310|16029|44647|4913|72663|6104|105708|6608|126520|8453|125801|7714|100115|6318|68187|5475|88961|7175|267982|11687|52726|5766\n",
+  "transformations": [
+    {
+      "slug": "rent-burden-30-plus",
+      "kind": "percent-of-total",
+      "version": 1,
+      "label": "Gross rent at least 30% of income among units with a computed ratio",
+      "rationale": "Divide the sum of the four rent-burden categories by the total less the not-computed count.",
+      "numerator": ["B25070_E007", "B25070_E008", "B25070_E009", "B25070_E010"],
+      "total": "B25070_E001",
+      "exclusions": ["B25070_E011"]
+    }
+  ]
+}

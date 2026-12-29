@@ -1,0 +1,75 @@
+name: Repository baseline
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      KNOWLEDGE_TEST_BASE_URL: http://127.0.0.1:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install pinned npm and project dependencies
+        run: |
+          npm install --global npm@11.7.0
+          npm --version
+          npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run type-check
+      - name: Production build
+        run: npm run build
+      - name: Install Chromium and system dependencies
+        run: npx playwright install --with-deps chromium
+      - name: Provision, start, and verify the development database
+        run: |
+          mkdir -p .amp-dev/ci
+          npm run db:setup | tee .amp-dev/ci/database-setup.log
+          npm run db:setup | tee -a .amp-dev/ci/database-setup.log
+          node scripts/dev-database.mjs --start > .amp-dev/ci/database.log 2>&1 &
+          for attempt in {1..30}; do
+            if npm run db:verify > .amp-dev/ci/database-verify.log 2>&1; then
+              cat .amp-dev/ci/database-verify.log
+              exit 0
+            fi
+            sleep 1
+          done
+          cat .amp-dev/ci/database-verify.log
+          exit 1
+        shell: bash
+      - name: Start production app and publish test fixtures
+        id: fixtures
+        run: |
+          npm run start:test > .amp-dev/ci/app.log 2>&1 &
+          curl --fail --silent --show-error --retry 30 --retry-delay 1 --retry-connrefused \
+            "$KNOWLEDGE_TEST_BASE_URL/api/knowledge/graph?domain=housing-affordability&framework=supply-constraints" > /dev/null
+          npm run test:fixtures | tee .amp-dev/ci/fixtures.log
+        shell: bash
+      - name: Node integration tests
+        run: npm test | tee .amp-dev/ci/integration.log
+        shell: bash
+      - name: Browser tests
+        if: ${{ !cancelled() && steps.fixtures.outcome == 'success' }}
+        run: npm run test:browser | tee .amp-dev/ci/browser.log
+        shell: bash
+      - name: Upload baseline reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: repository-baseline
+          path: |
+            .amp-dev/ci/*.log
+            .amp-dev/playwright-report
+            .amp-dev/playwright-results
+          include-hidden-files: true
+          if-no-files-found: ignore

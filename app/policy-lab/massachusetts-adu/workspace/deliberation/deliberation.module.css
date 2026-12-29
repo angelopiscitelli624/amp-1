@@ -1,0 +1,33 @@
+.discussion { margin-top: 16px; }
+.discussion form { padding: clamp(12px, 2vw, 20px); border: 1px solid var(--border); border-radius: 8px; background: #f5f7f1; }
+.discussion fieldset { min-width: 0; display: grid; gap: 7px; border: 0; padding: 0; }
+.discussion legend { font-weight: 700; padding-bottom: 9px; }
+.discussion label { font-weight: 650; }
+.discussion :is(input, textarea, select, button) {
+  border: 1px solid #aebdaf;
+  border-radius: 5px;
+  background: #fff;
+  padding: 6px 9px;
+  color: inherit;
+  font: inherit;
+}
+.discussion :is(input, textarea, select) { width: 100%; min-width: 0; }
+.discussion input { max-width: 32ch; }
+.discussion textarea { resize: vertical; }
+.discussion button { width: fit-content; cursor: pointer; }
+.discussion button:disabled { opacity: .55; cursor: default; }
+.discussion .publish { background: #1b392e; border-color: #1b392e; color: #fff; margin-top: 5px; }
+.picker { display: flex; flex-wrap: wrap; gap: 7px; }
+.picker select { flex: 1 0 100%; }
+.citations { margin-block: 6px; list-style: disc; padding-inline-start: 18px; overflow-wrap: anywhere; }
+.citations li + li { margin-top: 4px; }
+.citations button { margin-left: 6px; padding: 2px 5px; font-size: .85em; }
+.feed { display: grid; gap: 8px; margin-top: 16px; }
+.comment { border-top: 1px solid var(--border); padding: 10px 0; scroll-margin-top: 20px; overflow-wrap: anywhere; }
+.comment time, .replyNote { color: var(--muted); font-size: 12px; }
+.comment time { padding-inline-start: 5px; }
+.comment:target { outline: 2px solid var(--accent); outline-offset: 5px; }
+.body { white-space: pre-wrap; margin-block: 7px; }
+.commentActions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.commentActions button { padding: 2px 7px; }
+.error { color: #8a2d20; margin-top: 6px; }

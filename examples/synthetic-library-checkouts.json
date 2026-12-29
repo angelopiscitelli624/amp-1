@@ -1,0 +1,31 @@
+{
+  "domain": "library-services",
+  "slug": "synthetic-library-checkouts",
+  "label": "Synthetic library checkout counts",
+  "source": "Simulated library checkout and open-hour records",
+  "rationale": "Exercise the same event-count model with a different outcome and exposure unit.",
+  "sourceText": "row|checkouts|open_hours|prior_checkout_rate\nhill-2025|7|120|0.05\nlake-2025|16|100|0.15\nhill-2026|9|130|0.058333333333333334\nlake-2026|19|105|0.16\n",
+  "metadata": {
+    "sourceUrl": "https://example.org/synthetic-library-checkouts",
+    "sourceRelease": "Synthetic library checkout panel v1",
+    "sourceSelection": "Two fictional library branches in two annual reporting periods.",
+    "collectionPeriod": "2025–2026 (simulated)",
+    "samplingMethod": "Fixed synthetic counts and exposure hours.",
+    "population": "Library checkout activity in fictional branches",
+    "geographicScope": "Two fictional library branches",
+    "limitations": "Simulated data with complete reporting and known open hours.",
+    "missingness": "No missing values.",
+    "keyColumn": "row",
+    "columns": [
+      { "key": "checkouts", "label": "Reported library checkouts", "unit": "checkouts", "coding": "Nonnegative integer count" },
+      { "key": "open_hours", "label": "Open hours", "unit": "hours", "coding": "Positive exposure duration" },
+      { "key": "prior_checkout_rate", "label": "Prior-year checkouts per open hour", "unit": "checkouts-per-hour", "coding": "Nonnegative pre-period rate" }
+    ],
+    "missingTokens": [""]
+  },
+  "transformations": [
+    { "kind": "identity", "version": 1, "slug": "count", "label": "Reported checkout count", "rationale": "Preserve the reported event count.", "column": "checkouts" },
+    { "kind": "identity", "version": 1, "slug": "exposure", "label": "Open-hour exposure", "rationale": "Preserve the reported exposure.", "column": "open_hours" },
+    { "kind": "identity", "version": 1, "slug": "covariate", "label": "Prior-year checkout rate", "rationale": "Preserve the pre-period rate assigned to each forecast row.", "column": "prior_checkout_rate" }
+  ]
+}

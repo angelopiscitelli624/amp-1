@@ -1,0 +1,40 @@
+{
+  "domain": "housing-affordability",
+  "slug": "synthetic-housing-confidence-ordinal-survey",
+  "label": "Synthetic ordinal housing confidence responses",
+  "source": "Synthetic ordered survey example",
+  "rationale": "Trace an original response code through an ordinal measurement model.",
+  "sourceAdapter": "survey-jsonl-v1",
+  "sourceText": "[\"example-low\",30]\n[\"example-middle\",10]\n[\"example-high\",20]\n[\"example-missing\",null]\n",
+  "metadata": {
+    "sourceUrl": "https://example.org/synthetic-ordinal-housing-confidence-survey",
+    "sourceRelease": "Synthetic ordinal survey version 1",
+    "sourceSelection": "Fictional responses to 'How confident are you that you can pay next month's rent?'",
+    "collectionPeriod": "October 2025 (simulated)",
+    "samplingMethod": "Hand-selected synthetic response cases.",
+    "population": "Fictional renter survey cases",
+    "geographicScope": "Illustrative only",
+    "limitations": "Synthetic responses with no sampling weights or population claims.",
+    "missingness": "A null cell represents an unanswered item.",
+    "keyColumn": "example",
+    "columns": [
+      {
+        "key": "rent-confidence",
+        "label": "Confidence in paying next month's rent",
+        "unit": "survey-response-code",
+        "coding": "30 = Not confident; 10 = Somewhat confident; 20 = Very confident. Numbers are category labels."
+      }
+    ],
+    "missingTokens": []
+  },
+  "transformations": [
+    {
+      "slug": "confidence-item",
+      "version": 1,
+      "kind": "identity",
+      "column": "rent-confidence",
+      "label": "Reported confidence category",
+      "rationale": "Preserve the survey response code without aggregation or scoring."
+    }
+  ]
+}

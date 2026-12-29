@@ -1,0 +1,45 @@
+{
+  "timing": {
+    "studyTimeZone": "America/New_York",
+    "attestation": {
+      "reference": "synthetic-custodian-timing-v1",
+      "latestInputDate": "2025-10-12",
+      "earliestDelayedDate": "2025-11-03",
+      "fittingCount": 1,
+      "approvedOutcomeKeys": ["classroom-a", "classroom-b"],
+      "missingKeyCount": 0,
+      "duplicateKeyCount": 0,
+      "excludedForTimingCount": 1
+    }
+  },
+  "frozenRegistration": {
+    "version": 1,
+    "forecastCutoff": "2025-10-12",
+    "outcomeKeys": ["classroom-a", "classroom-b"],
+    "timing": {
+      "studyTimeZone": "America/New_York",
+      "cutoffRange": { "startInclusive": "2025-10-12", "endExclusive": "2025-11-03" },
+      "fittingCount": 1,
+      "attestation": {
+        "reference": "synthetic-custodian-timing-v1",
+        "missingKeyCount": 0,
+        "duplicateKeyCount": 0,
+        "excludedForTimingCount": 1
+      }
+    }
+  },
+  "extractSchema": {
+    "reference": "synthetic-cohort-schema-v1",
+    "fields": ["classroom", "early_fluency", "later_transfer"],
+    "cohortKeyField": "classroom"
+  },
+  "formMap": {
+    "fluency": { "field": "early_fluency", "formVersion": "synthetic-early-v1", "scoringVersion": "synthetic-scoring-v1" },
+    "transfer": { "field": "later_transfer", "formVersion": "synthetic-delayed-v1", "scoringVersion": "synthetic-scoring-v1" }
+  },
+  "archivePermission": {
+    "reference": "synthetic-replay-permission-v1",
+    "retainInputs": true,
+    "publishReplayInputs": true
+  }
+}

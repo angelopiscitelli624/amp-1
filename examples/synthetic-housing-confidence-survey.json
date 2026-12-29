@@ -1,0 +1,38 @@
+{
+  "domain": "housing-affordability",
+  "slug": "synthetic-housing-confidence-survey",
+  "label": "Synthetic housing confidence survey",
+  "source": "Synthetic survey example",
+  "rationale": "Demonstrate ingestion of aggregate survey answers and explicit missingness.",
+  "sourceAdapter": "survey-jsonl-v1",
+  "sourceText": "[\"north\",1.2e1,20]\n[\"east\",null,18]\n[\"west\",\"\\u004eR\",22]\n",
+  "metadata": {
+    "sourceUrl": "https://example.org/synthetic-housing-confidence-survey",
+    "sourceRelease": "Synthetic survey version 1",
+    "sourceSelection": "Cohort counts for yes answers to 'Are you confident you can pay next month's rent?' and for all usable answers.",
+    "collectionPeriod": "October 2025 (simulated)",
+    "samplingMethod": "Fictional cohort counts created for this example.",
+    "population": "Simulated renting households",
+    "geographicScope": "Three illustrative cohorts",
+    "limitations": "Synthetic values with no sampling weights or estimated sampling uncertainty.",
+    "missingness": "Null and NR represent unavailable yes counts. The usable-answer count is still recorded.",
+    "keyColumn": "cohort",
+    "columns": [
+      { "key": "yes", "label": "Yes answers", "unit": "responses", "coding": "Aggregate count of yes answers" },
+      { "key": "usable", "label": "Usable answers", "unit": "responses", "coding": "Aggregate count of yes and no answers" }
+    ],
+    "missingTokens": ["NR"]
+  },
+  "transformations": [
+    {
+      "slug": "confident-share",
+      "version": 1,
+      "kind": "percent-of-total",
+      "label": "Share confident about paying next month's rent",
+      "rationale": "Divide yes answers by all usable answers within each cohort.",
+      "numerator": ["yes"],
+      "total": "usable",
+      "exclusions": []
+    }
+  ]
+}

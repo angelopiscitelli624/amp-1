@@ -1,0 +1,39 @@
+{
+  "domain": "housing-affordability",
+  "slug": "acs-2024-recent-housing-stock",
+  "label": "2024 ACS housing units built in 2020 or later",
+  "source": "U.S. Census Bureau, 2024 American Community Survey 1-Year Estimates, Table B25034",
+  "rationale": "Measure the share of the housing stock built in 2020 or later as a proxy for recent supply.",
+  "metadata": {
+    "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b25034.dat",
+    "sourceRelease": "2024 ACS 1-Year Estimates, Table-Based Summary File B25034",
+    "sourceSelection": "Selected cells for the United States, Connecticut, Massachusetts, and Rhode Island, keyed by the published GEO_ID.",
+    "collectionPeriod": "January through December 2024",
+    "samplingMethod": "Weighted ACS estimates from the housing-unit address sample.",
+    "population": "Housing units, including occupied and vacant units.",
+    "geographicScope": "United States, Connecticut, Massachusetts, and Rhode Island. The national and state rows overlap.",
+    "missingness": "Empty cells are missing. The four selected numerator and denominator observations are present.",
+    "limitations": "The recent-stock share covers 2020 or later as of the 2024 ACS. It is a multi-year supply proxy covering all housing units. It does not measure 2024 completions, available rental inventory, or vacancies. Source margins of error are retained, and the derived share has no calculated margin of error.",
+    "keyColumn": "GEO_ID",
+    "missingTokens": [""],
+    "columns": [
+      { "key": "B25034_E001", "label": "Total housing units", "unit": "housing units", "coding": "Published estimate" },
+      { "key": "B25034_M001", "label": "Total housing units", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25034_E002", "label": "Built 2020 or later", "unit": "housing units", "coding": "Published estimate" },
+      { "key": "B25034_M002", "label": "Built 2020 or later", "unit": "housing units", "coding": "Published 90% margin of error" }
+    ]
+  },
+  "sourceText": "GEO_ID|B25034_E001|B25034_M001|B25034_E002|B25034_M002\n0100000US|146740964|8590|5967001|57397\n0400000US09|1554057|191|20197|2255\n0400000US25|3057853|244|59796|4630\n0400000US44|488011|154|7531|1703\n",
+  "transformations": [
+    {
+      "slug": "recent-housing-stock-share",
+      "kind": "percent-of-total",
+      "version": 1,
+      "label": "Share of housing units built in 2020 or later",
+      "rationale": "Divide the recent-housing estimate by the total housing-unit estimate for the same geography.",
+      "numerator": ["B25034_E002"],
+      "total": "B25034_E001",
+      "exclusions": []
+    }
+  ]
+}

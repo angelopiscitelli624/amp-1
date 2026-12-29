@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/.amp-dev/
 /.pnp
 .pnp.*
 .yarn/*
@@ -39,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/notes/
+/app/_questionnaire/
+/.idea/inspectionProfiles/Project_Default.xml
+/.idea/vcs.xml
+/notes/

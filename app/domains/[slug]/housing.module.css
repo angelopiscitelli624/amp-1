@@ -1,0 +1,67 @@
+.overview { display: grid; gap: clamp(32px, 4.5vw, 62px); margin-top: 28px; }
+.sectionHeading { margin-bottom: 16px; font: 400 clamp(1.85rem, 3.1vw, 2.7rem)/1.08 var(--serif); letter-spacing: -.05em; }
+.frameworkGrid, .evidenceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.framework {
+  --card-accent: #396a51;
+  --card-tint: #eef3ea;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: clamp(18px, 2.7vw, 30px);
+  box-shadow: inset 0 3px var(--card-accent);
+}
+.framework[data-framework="demand"] { --card-accent: #8b573e; --card-tint: #f5eee6; }
+.framework header { padding-bottom: 15px; border-bottom: 1px solid var(--border); }
+.framework h3 { font: 400 clamp(1.65rem, 2.8vw, 2.4rem)/1.07 var(--serif); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.framework header p { color: var(--muted); font-size: 13px; margin-top: 7px; }
+.claims { flex: 1; }
+.claims h4 { font-size: 13px; font-weight: 680; margin-bottom: 10px; }
+.claims ul { list-style: none; }
+.claims li { position: relative; padding-left: 15px; font-size: 15px; line-height: 1.5; }
+.claims li::before { content: ""; position: absolute; top: .65em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--card-accent); }
+.claims li + li { margin-top: 13px; }
+.scope { color: var(--muted); font-size: 13px; margin-top: 3px; }
+.cardLinks, .inferenceLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 11px 17px; font-size: 13px; font-weight: 650; }
+.cardLinks { color: var(--card-accent); padding-top: 16px; border-top: 1px solid var(--border); }
+.cardLinks > a, .inferenceLinks > a { min-height: 38px; display: inline-flex; align-items: center; gap: 8px; }
+.cardLinks a:hover, .inferenceLinks a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.openFramework, .openInference { padding: 8px 12px; border-radius: 6px; }
+.openFramework { color: var(--card-accent); background: var(--card-tint); }
+
+.inference {
+  display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(22px, 4.5vw, 64px);
+  padding: clamp(22px, 4vw, 46px); border-radius: 12px; background: #162c24; color: #fbfaf2;
+}
+.inference h2 { font: 400 clamp(1.9rem, 3.8vw, 3.25rem)/1.04 var(--serif); letter-spacing: -.05em; }
+.inference p { color: #dce6dc; margin-top: 9px; font-size: 14px; line-height: 1.55; }
+.inferenceLinks { margin-top: 17px; }
+.openInference { color: #193528; background: #e4eddb; }
+.openInference:hover { background: #f2f7ec; }
+.posteriorValues { display: flex; justify-content: space-between; gap: 12px; }
+.posteriorValues div:last-child { text-align: right; }
+.posteriorValues dt { font-size: 12px; font-weight: 600; color: #dce6dc; }
+.posteriorValues dd { margin-top: 3px; font: 400 clamp(2rem, 4.4vw, 3.45rem)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.posteriorBar { height: 8px; margin-top: 14px; overflow: hidden; border-radius: 8px; background: #d8ab8e; }
+.posteriorBar span { display: block; height: 100%; background: #94bd9e; border-right: 2px solid #162c24; }
+.posterior p { font-size: 12px; }
+.posterior a { text-decoration: underline; text-underline-offset: 3px; }
+
+.evidenceGrid { list-style: none; }
+.evidenceLink {
+  display: flex; justify-content: space-between; gap: 14px; height: 100%;
+  padding: 16px 18px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel);
+}
+.evidenceLink:hover { background: #edf2e8; border-color: #a8b9aa; }
+.evidenceLink strong { font-size: 14px; font-weight: 650; }
+.evidenceLink p { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.evidenceLink > span { color: var(--accent); }
+.unavailable { padding: 16px 0; color: var(--muted); }
+.srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 730px) {
+  .frameworkGrid, .evidenceGrid, .inference { grid-template-columns: 1fr; }
+  .posterior { padding-top: 18px; border-top: 1px solid #51675a; }
+}

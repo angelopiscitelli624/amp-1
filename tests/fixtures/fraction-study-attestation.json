@@ -1,0 +1,13 @@
+{
+  "studyTimeZone": "America/New_York",
+  "attestation": {
+    "reference": "synthetic-custodian-timing-v1",
+    "latestInputDate": "2025-10-12",
+    "earliestDelayedDate": "2025-11-03",
+    "fittingCount": 1,
+    "approvedOutcomeKeys": ["classroom-a", "classroom-b"],
+    "missingKeyCount": 0,
+    "duplicateKeyCount": 0,
+    "excludedForTimingCount": 1
+  }
+}

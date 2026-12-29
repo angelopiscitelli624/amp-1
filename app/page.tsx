@@ -1,65 +1,65 @@
 import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { readKnowledgeCatalog } from "@/src/knowledge/catalog";
+import { domainPath, housingDomain } from "./knowledge/locations";
+import { FrameworkLinks, housingDescription, SiteHeader } from "./site-navigation";
+import styles from "./site.module.css";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+export default async function Home({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const query = await searchParams;
+  const legacy = new URLSearchParams();
+  for (const key of ["domain", "framework", "revision"]) {
+    if (typeof query[key] === "string") legacy.set(key, query[key]);
+  }
+  if (legacy.size) redirect(`/knowledge?${legacy}`);
+
+  const domains = await readKnowledgeCatalog();
+  return <div className={styles.site}>
+    <SiteHeader />
+    <main className={styles.container}>
+      <section className={styles.hero} aria-labelledby="home-heading">
+        <div className={styles.heroContent}>
+          <h1 id="home-heading">Make reasoning<br className={styles.heroBreak} /> traceable.</h1>
+          <p>Cognition Architecture lets you explore scientific claims, compare competing explanations, and see how new evidence changes their support.</p>
+          <a className={styles.heroAction} href="#domains">Explore domains <span aria-hidden="true">↓</span></a>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className={styles.heroImage}>
+          <Image src="/housing-at-dusk.webp" alt="Row houses and apartment buildings with lit windows at dusk"
+            fill sizes="(max-width: 760px) 100vw, (max-width: 1300px) 46vw, 588px" fetchPriority="high" />
         </div>
-      </main>
-    </div>
-  );
+      </section>
+      <section className={styles.directory} id="domains" aria-labelledby="domains-heading">
+        <div className={styles.sectionHeading}>
+          <h2 id="domains-heading">Explore a domain</h2>
+          <p>Choose a topic, then open a framework to inspect its claims, definitions, and evidence.</p>
+        </div>
+        {domains === null && <p className={styles.empty}>The domain directory is temporarily unavailable.</p>}
+        {domains?.length === 0 && <p className={styles.empty}>No domains are available yet.</p>}
+        {domains?.map((domain) => <article className={styles.domainCard} key={domain.slug}>
+          <div className={styles.domainHeader}>
+            <div>
+              <h3><Link href={domainPath(domain.slug)}>{domain.name}</Link></h3>
+              {domain.slug === housingDomain && <p>{housingDescription}</p>}
+            </div>
+            <Link className={styles.domainAction} href={domainPath(domain.slug)} aria-label={`View ${domain.name} domain`}>
+              View domain <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <FrameworkLinks domain={domain} />
+        </article>)}
+      </section>
+      <section className={styles.workflowOverview} aria-labelledby="workflows-heading">
+        <div className={styles.sectionHeading}>
+          <h2 id="workflows-heading">Research workflows</h2>
+          <p>Follow a question from competing explanations through evidence and predictions. See what changes when you add evidence, and revisit the exact model and observations behind a saved result.</p>
+        </div>
+        <Link href="/workflows" className={styles.domainAction}>
+          Explore supported workflows <span aria-hidden="true">→</span>
+        </Link>
+      </section>
+    </main>
+  </div>;
 }

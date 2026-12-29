@@ -1,0 +1,31 @@
+{
+  "domain": "housing-affordability",
+  "slug": "synthetic-adu-permits",
+  "label": "Synthetic municipal ADU permit counts",
+  "source": "Simulated municipal permit and eligible-parcel records",
+  "rationale": "Evaluate exposure-adjusted permit forecasts on a later reporting period.",
+  "sourceText": "row|permits|eligible_parcels|prior_permit_rate\nalder-2025|0|1000|0.5\nbirch-2025|2|2000|1\ncedar-2025|9|1000|4\ndover-2025|15|1800|5\nalder-2026|0|1100|0\nbirch-2026|3|2100|1\ncedar-2026|13|1050|9\ndover-2026|12|1850|8.333333333333334\n",
+  "metadata": {
+    "sourceUrl": "https://example.org/synthetic-adu-permits",
+    "sourceRelease": "Synthetic ADU permit panel v1",
+    "sourceSelection": "Four fictional municipalities in two annual reporting periods.",
+    "collectionPeriod": "2025–2026 (simulated)",
+    "samplingMethod": "Fixed synthetic counts and exposures.",
+    "population": "Eligible parcels in fictional municipalities",
+    "geographicScope": "Four fictional municipalities",
+    "limitations": "Simulated data with complete reporting. Prior permit rates are source-supplied and available before each forecast period.",
+    "missingness": "There are no missing cells. Zero is a reported permit count.",
+    "keyColumn": "row",
+    "columns": [
+      { "key": "permits", "label": "ADU permits issued during the reporting year", "unit": "permits", "coding": "Nonnegative integer count" },
+      { "key": "eligible_parcels", "label": "Eligible parcel exposure", "unit": "parcels", "coding": "Positive parcel count" },
+      { "key": "prior_permit_rate", "label": "Prior-year permits per 1,000 eligible parcels", "unit": "permits-per-1000-parcels", "coding": "Nonnegative pre-period rate" }
+    ],
+    "missingTokens": [""]
+  },
+  "transformations": [
+    { "kind": "identity", "version": 1, "slug": "count", "label": "Reported permit count", "rationale": "Preserve the reported event count.", "column": "permits" },
+    { "kind": "identity", "version": 1, "slug": "exposure", "label": "Eligible parcel exposure", "rationale": "Preserve the reported exposure.", "column": "eligible_parcels" },
+    { "kind": "identity", "version": 1, "slug": "covariate", "label": "Prior-year permit rate", "rationale": "Preserve the pre-period rate assigned to each forecast row.", "column": "prior_permit_rate" }
+  ]
+}

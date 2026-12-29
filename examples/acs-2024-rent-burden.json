@@ -1,0 +1,57 @@
+{
+  "domain": "housing-affordability",
+  "slug": "acs-2024-rent-burden",
+  "label": "2024 ACS rent burden for the United States and three New England states",
+  "source": "U.S. Census Bureau, 2024 American Community Survey 1-Year Estimates, Detailed Table B25070",
+  "rationale": "Preserve published counts and margins of error and derive the share paying at least 30 percent of household income among units with a computed ratio.",
+  "metadata": {
+    "sourceUrl": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b25070.dat",
+    "sourceRelease": "2024 ACS 1-Year Estimates, Table-Based Summary File B25070",
+    "sourceSelection": "Header and published rows selected by GEO_ID. 0100000US is the United States, 0400000US09 is Connecticut, 0400000US25 is Massachusetts, and 0400000US44 is Rhode Island. The stored source text is an excerpt with LF line endings.",
+    "collectionPeriod": "January through December 2024",
+    "samplingMethod": "The ACS uses a sample of housing-unit addresses. These are weighted estimates from the 2024 1-year release. See https://www.census.gov/programs-surveys/acs/methodology/design-and-methodology.html.",
+    "population": "Renter-occupied housing units in the B25070 table universe.",
+    "geographicScope": "United States, Connecticut, Massachusetts, and Rhode Island. State rows overlap the United States row.",
+    "missingness": "Empty numeric cells are missing. B25070_E011 is the published estimated count of units for which the ratio was not computed and is excluded from the derived denominator.",
+    "limitations": "These are survey estimates, with source margins of error at the 90% confidence level. The derived percentage is a point estimate with no derived margin of error. The selected geographies do not cover all states and are not mutually exclusive. The ratio covers gross rent relative to household income and does not measure other dimensions of housing affordability.",
+    "keyColumn": "GEO_ID",
+    "missingTokens": [""],
+    "columns": [
+      { "key": "B25070_E001", "label": "Total renter-occupied units", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M001", "label": "Total renter-occupied units", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E002", "label": "Less than 10 percent", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M002", "label": "Less than 10 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E003", "label": "10.0 to 14.9 percent", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M003", "label": "10.0 to 14.9 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E004", "label": "15.0 to 19.9 percent", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M004", "label": "15.0 to 19.9 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E005", "label": "20.0 to 24.9 percent", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M005", "label": "20.0 to 24.9 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E006", "label": "25.0 to 29.9 percent", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M006", "label": "25.0 to 29.9 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E007", "label": "30.0 to 34.9 percent", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M007", "label": "30.0 to 34.9 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E008", "label": "35.0 to 39.9 percent", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M008", "label": "35.0 to 39.9 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E009", "label": "40.0 to 49.9 percent", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M009", "label": "40.0 to 49.9 percent", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E010", "label": "50.0 percent or more", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M010", "label": "50.0 percent or more", "unit": "housing units", "coding": "Published 90% margin of error" },
+      { "key": "B25070_E011", "label": "Not computed", "unit": "housing units", "coding": "Published count estimate" },
+      { "key": "B25070_M011", "label": "Not computed", "unit": "housing units", "coding": "Published 90% margin of error" }
+    ]
+  },
+  "sourceText": "GEO_ID|B25070_E001|B25070_M001|B25070_E002|B25070_M002|B25070_E003|B25070_M003|B25070_E004|B25070_M004|B25070_E005|B25070_M005|B25070_E006|B25070_M006|B25070_E007|B25070_M007|B25070_E008|B25070_M008|B25070_E009|B25070_M009|B25070_E010|B25070_M010|B25070_E011|B25070_M011\n0100000US|46101640|154221|1650115|26645|3532220|39851|5152781|44866|5412134|50270|4969965|45294|4056945|41924|2966608|39062|4012728|42766|11200981|70576|3147163|36488\n0400000US09|484999|9312|18453|2562|33817|3440|49094|4907|54805|4484|53849|4628|45587|3874|32213|4211|42923|4264|127035|6224|27223|3720\n0400000US25|1064480|15569|40125|4478|79525|5577|120994|6972|122488|7024|114860|5753|109445|6852|61333|5418|94020|6574|260878|9071|60812|5396\n0400000US44|163639|6201|4864|1327|10249|1883|17950|3108|21035|3458|21724|3325|16493|2735|10147|2075|11966|2298|40611|4108|8600|1614\n",
+  "transformations": [
+    {
+      "slug": "rent-burden-30-plus",
+      "kind": "percent-of-total",
+      "version": 1,
+      "label": "Gross rent at least 30% of income among units with a computed ratio",
+      "rationale": "Sum the published 30.0% and higher bracket estimates and divide by the published total less the not-computed category. Report a point estimate.",
+      "numerator": ["B25070_E007", "B25070_E008", "B25070_E009", "B25070_E010"],
+      "total": "B25070_E001",
+      "exclusions": ["B25070_E011"]
+    }
+  ]
+}

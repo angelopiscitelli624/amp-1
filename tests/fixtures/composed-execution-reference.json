@@ -1,0 +1,123 @@
+{
+  "fields": ["method", "compiler", "release", "evidence", "posterior", "evidenceScore", "measurements", "variables", "prior"],
+  "compiler": {
+    "mode": "composed-linear-gaussian",
+    "version": 1
+  },
+  "joint": {
+    "prior": {
+      "method": {
+        "kind": "exact-linear-gaussian",
+        "version": 1
+      },
+      "kind": "gaussian-joint",
+      "score": 0,
+      "measurements": [],
+      "mean": [50, 19, 43],
+      "covariance": [
+        [4, 1.6, 3.2],
+        [1.6, 1.6400000000000001, 3.2800000000000002],
+        [3.2, 3.2800000000000002, 15.56]
+      ]
+    },
+    "conditioned": {
+      "method": {
+        "kind": "exact-linear-gaussian",
+        "version": 1
+      },
+      "kind": "gaussian-joint",
+      "score": -5.334877987877144,
+      "measurements": [
+        [0, "/gaussianMeasurement"],
+        [1, "/gaussianMeasurement"]
+      ],
+      "mean": [52.03501094091904, 19.857768052516413, 44.91247264770241],
+      "covariance": [
+        [1.859956236323851, 0.5689277899343546, 0.35010940919037203],
+        [0.5689277899343546, 0.938730853391685, 0.5776805251641138],
+        [0.35010940919037203, 0.5776805251641138, 3.1247264770240704]
+      ]
+    },
+    "reversed": {
+      "method": {
+        "kind": "exact-linear-gaussian",
+        "version": 1
+      },
+      "kind": "gaussian-joint",
+      "score": -5.334877987877144,
+      "measurements": [
+        [1, "/gaussianMeasurement"],
+        [0, "/gaussianMeasurement"]
+      ],
+      "mean": [52.03501094091904, 19.85776805251641, 44.9124726477024],
+      "covariance": [
+        [1.8599562363238513, 0.5689277899343546, 0.350109409190372],
+        [0.5689277899343546, 0.9387308533916849, 0.5776805251641137],
+        [0.350109409190372, 0.5776805251641137, 3.1247264770240695]
+      ]
+    }
+  },
+  "mixture": {
+    "prior": {
+      "method": {
+        "kind": "gauss-hermite-coefficient-mixture",
+        "version": 1
+      },
+      "kind": "gaussian-mixture-moments",
+      "score": 0,
+      "measurements": [],
+      "mean": [50, 90.5, 186],
+      "covariance": [
+        [4.000000000000001, 7.200000000000005, 14.40000000000001],
+        [7.200000000000005, 420.9300000000003, 841.8600000000006],
+        [14.40000000000001, 841.8600000000006, 1692.7200000000018]
+      ]
+    },
+    "conditioned": {
+      "method": {
+        "kind": "gauss-hermite-coefficient-mixture",
+        "version": 1
+      },
+      "kind": "gaussian-mixture-moments",
+      "score": -17.373305955219383,
+      "measurements": [
+        [0, "/gaussianMeasurement"],
+        [1, "/gaussianMeasurement"]
+      ],
+      "mean": [51.27310512189975, 21.519471118380906, 45.93505914977286],
+      "covariance": [
+        [2.7871414540276156, -4.028716081372035, -2.479209896228944],
+        [-4.028716081372035, 23.442219525114954, 14.425981246224584],
+        [-2.479209896228944, 14.425981246224584, 11.646757689984359]
+      ]
+    },
+    "reversed": {
+      "method": {
+        "kind": "gauss-hermite-coefficient-mixture",
+        "version": 1
+      },
+      "kind": "gaussian-mixture-moments",
+      "score": -17.373305955219383,
+      "measurements": [
+        [1, "/gaussianMeasurement"],
+        [0, "/gaussianMeasurement"]
+      ],
+      "mean": [51.27310512189975, 21.5194711183809, 45.935059149772854],
+      "covariance": [
+        [2.787141454027617, -4.028716081372041, -2.4792098962289466],
+        [-4.028716081372041, 23.442219525115, 14.425981246224605],
+        [-2.4792098962289466, 14.425981246224605, 11.646757689984367]
+      ]
+    }
+  },
+  "replay": [
+    [
+      [9.5, 0.9000000000000004, -1.0051471642646486],
+      [11.3, 0.9000000000000004, -105.13848049759791]
+    ],
+    [
+      [9.5, 2.2500000000000018, -1.379959196868393],
+      [11.3, 3.3300000000000027, -29.702106366882504]
+    ]
+  ]
+}

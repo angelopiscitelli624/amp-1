@@ -1,0 +1,25 @@
+.page { padding-block: 32px 64px; }
+.page a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.intro { margin-bottom: 18px; }
+.intro h1 { font: 400 clamp(2.6rem, 6vw, 4.8rem)/1.1 var(--serif); margin-top: 8px; }
+.intro h2 { font: 400 clamp(1.5rem, 3vw, 2.5rem)/1.15 var(--serif); }
+.intro p, .card p { margin-block: 6px; }
+.layout { display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 20px; }
+.layout nav li + li { margin-top: 8px; }
+.layout nav a[aria-current="page"] { font-weight: 700; }
+.detail, .card { min-width: 0; overflow-wrap: anywhere; }
+.card { padding: 16px; margin-bottom: 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; }
+.card :is(h2, h3, h4) { font-weight: 700; }
+.card h3 { font-size: 1.12rem; }
+.card h4 { margin-top: 12px; }
+.card ul { list-style: disc; padding-inline-start: 20px; }
+.coverage { display: grid; grid-template-columns: minmax(0, 132px) 1fr; gap: 3px 10px; margin-block: 10px; font-size: .9rem; }
+.coverage dt { font-weight: 650; }
+.status { background: #eef3ee; padding: 8px; border-radius: 6px; }
+.tableWrap { overflow-x: auto; margin-top: 12px; }
+.tableWrap table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.tableWrap caption { text-align: left; font-weight: 700; margin-bottom: 4px; }
+.tableWrap :is(th, td) { padding: 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+@media (max-width: 680px) {
+  .layout, .coverage { grid-template-columns: minmax(0, 1fr); }
+}
